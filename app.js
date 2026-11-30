@@ -691,11 +691,32 @@ function drawTip() {
   ctx.globalAlpha = Math.max(0, Math.min(1, a));
   const w = Math.min(700, W * 0.92);
   const ty = L.laneTop + 4;
+  const fs = Math.round(Math.min(22, Math.max(13, W / 24)));
+  const text = 'Tryck när noten når linjen – håll kvar på de långa!';
+  ctx.font = 'bold ' + fs + 'px "Trebuchet MS", sans-serif';
+  // radbryt så att meningen aldrig klipps i kanterna på smala skärmar
+  const maxW = w - 36;
+  let lines = [text];
+  if (ctx.measureText(text).width > maxW) {
+    const words = text.split(' ');
+    lines = [''];
+    for (let i = 0; i < words.length; i++) {
+      const test = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width <= maxW || !lines[lines.length - 1]) lines[lines.length - 1] = test;
+      else lines.push(words[i]);
+    }
+  }
+  const lh = Math.round(fs * 1.35);
+  const bh = lines.length * lh + 22;
   ctx.fillStyle = 'rgba(74,63,57,.86)';
-  roundRect(W / 2 - w / 2, ty, w, 58, 26); ctx.fill();
+  roundRect(W / 2 - w / 2, ty, w, bh, Math.min(26, bh / 2)); ctx.fill();
   ctx.fillStyle = '#fff';
-  ctx.font = 'bold ' + Math.round(Math.min(22, W / 24)) + 'px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('Tryck när noten når linjen – håll kvar på de långa!', W / 2, ty + 37);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i < lines.length; i++) {
+    ctx.fillText(lines[i], W / 2, ty + 11 + lh / 2 + i * lh);
+  }
+  ctx.textBaseline = 'alphabetic';
   ctx.restore();
 }
 
@@ -723,12 +744,16 @@ function drawPopup() {
 function drawHud() {
   // poäng och stjärnor (bara när man spelar en låt)
   if (S.mode === 'song') {
+    // smal skärm: liten räknare i övre högra hörnet så att låtnamnet får plats
+    const smal = W < 560;
+    const bw = smal ? 92 : 174, bh2 = smal ? 46 : 62;
+    const bx = W - bw - 16, by = smal ? 8 : 16;
     ctx.fillStyle = 'rgba(255,250,243,.94)';
-    roundRect(W - 190, 16, 174, 62, 20); ctx.fill();
-    starShape(W - 162, 47, 16);
+    roundRect(bx, by, bw, bh2, 20); ctx.fill();
+    starShape(bx + (smal ? 18 : 28), by + bh2 / 2, smal ? 12 : 16);
     ctx.fillStyle = '#4a3f39';
-    ctx.font = 'bold 24px "Trebuchet MS", sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('× ' + S.hits, W - 138, 56);
+    ctx.font = 'bold ' + (smal ? 20 : 24) + 'px "Trebuchet MS", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('× ' + S.hits, bx + (smal ? 34 : 52), by + bh2 / 2 + (smal ? 8 : 9));
   } else {
     var tx = W < 520 ? W / 2 + 34 : W / 2;
     ctx.textAlign = 'center';
@@ -754,7 +779,7 @@ function drawHud() {
   if (S.song) {
     ctx.fillStyle = 'rgba(74,63,57,.55)';
     ctx.font = 'bold 15px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(S.song.titel.toUpperCase(), W < 520 ? W / 2 + 34 : W / 2, 40);
+    ctx.fillText(S.song.titel.toUpperCase(), W / 2, 40);
   }
 }
 
