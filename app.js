@@ -246,7 +246,7 @@ function layout() {
   }
   L.done.igen = { x: W / 2 - 220, y: H * 0.66, w: 200, h: 72 };
   L.done.ny = { x: W / 2 + 20, y: H * 0.66, w: 200, h: 72 };
-  L.nav = { x: 16, y: 16, w: 66, h: 66 };
+  L.nav = { x: 84, y: 16, w: 66, h: 66 };
 }
 
 // --- låtbygge --------------------------------------------------
@@ -730,13 +730,14 @@ function drawHud() {
     ctx.font = 'bold 24px "Trebuchet MS", sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('× ' + S.hits, W - 138, 56);
   } else {
+    var tx = W < 520 ? W / 2 + 34 : W / 2;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#4a3f39';
     ctx.font = 'bold ' + Math.round(Math.min(38, W * 0.05)) + 'px "Trebuchet MS", sans-serif';
-    ctx.fillText('SPELA FRITT', W / 2, 52);
+    ctx.fillText('SPELA FRITT', tx, 52);
     ctx.fillStyle = '#a08e80';
     ctx.font = 'bold 17px "Trebuchet MS", sans-serif';
-    ctx.fillText('tryck på tangenterna!', W / 2, 80);
+    ctx.fillText('tryck på tangenterna!', tx, 80);
   }
 
   // bakåtknapp
@@ -753,7 +754,7 @@ function drawHud() {
   if (S.song) {
     ctx.fillStyle = 'rgba(74,63,57,.55)';
     ctx.font = 'bold 15px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(S.song.titel.toUpperCase(), W / 2, 40);
+    ctx.fillText(S.song.titel.toUpperCase(), W < 520 ? W / 2 + 34 : W / 2, 40);
   }
 }
 
