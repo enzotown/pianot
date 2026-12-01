@@ -3,6 +3,8 @@
 function skolKlar(pct) {
   try { if (window.skolappar && skolappar.event) skolappar.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {}
 }
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
 
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
@@ -267,6 +269,7 @@ function buildNotes(song) {
 
 function startSong(song) {
   audio();
+  skolStart();
   S.mode = 'song';
   S.song = song;
   S.notes = buildNotes(song);
