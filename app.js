@@ -524,6 +524,9 @@ function drawNotes() {
   if (S.mode !== 'song') return;
   const now = songNow();
   const span = L.hitY - L.laneTop;
+  // noterna syns inte i Kottens hörn (80 × 80 uppe till vänster)
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(0, 0, 84, 84); ctx.clip('evenodd');
   for (const n of S.notes) {
     if (n.done) continue;
     if (n.holding) {
@@ -564,6 +567,7 @@ function drawNotes() {
     ctx.textAlign = 'center';
     ctx.fillText(KEYS[n.lane].n.toUpperCase(), x + w / 2, y + Math.min(h - 8, Math.max(26, h * 0.55)));
   }
+  ctx.restore();
 }
 
 function drawHint() {
