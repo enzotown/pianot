@@ -763,6 +763,9 @@ function drawHud() {
     ctx.fillText('× ' + S.hits, bx + (smal ? 34 : 52), by + bh2 / 2 + (smal ? 8 : 9));
   } else {
     var tx = W < 520 ? W / 2 + 34 : W / 2;
+    /* texterna får inte gå in under bakåtknappen på en smal telefon */
+    ctx.font = 'bold 17px "Trebuchet MS", sans-serif';
+    tx = Math.max(tx, L.nav.x + L.nav.w + 10 + ctx.measureText('tryck på tangenterna!').width / 2);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#4a3f39';
     ctx.font = 'bold ' + Math.round(Math.min(38, W * 0.05)) + 'px "Trebuchet MS", sans-serif';
@@ -920,10 +923,10 @@ cv.addEventListener('pointerdown', function (e) {
   }
   if (S.mode === 'done') {
     if (inRect(L.done.igen, p)) { startSong(S.song); return; }
-    if (inRect(L.done.ny, p)) { S.mode = 'menu'; S.song = null; return; }
+    if (inRect(L.done.ny, p)) { if (window.__rostStopp) window.__rostStopp(); S.mode = 'menu'; S.song = null; return; }
     return;
   }
-  if (inRect(L.nav, p)) { stopAllHolds(); S.mode = 'menu'; S.song = null; S.pressed = {}; return; }
+  if (inRect(L.nav, p)) { stopAllHolds(); if (window.__rostStopp) window.__rostStopp(); S.mode = 'menu'; S.song = null; S.pressed = {}; return; }
 
   if (p.y >= L.hitY - Math.max(70, H * 0.10)) {
     const lane = Math.floor((p.x - L.keys[0].x) / L.laneW);
