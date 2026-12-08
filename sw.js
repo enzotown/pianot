@@ -1,5 +1,5 @@
 // Offline-cache: appen fungerar efter första besöket, även utan nät.
-const CACHE = 'marre-pianot-v9';
+const CACHE = 'marre-pianot-v10';
 const ASSETS = ["sma-ljud.js", "app.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html"];
 
 self.addEventListener('install', (e) => {
